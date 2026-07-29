@@ -1,0 +1,51 @@
+<div class="container">
+    <h2>Registro de Incidentes (Help Desk)</h2>
+    
+    <div class="form-group">
+        <label>Título del Incidente:</label>
+        <input type="text" [(ngModel)]="ticketActual.titulo" placeholder="Ej: No enciende la PC">
+    </div>
+    
+    <div class="form-group">
+        <label>Descripción:</label>
+        <textarea rows="3" [(ngModel)]="ticketActual.descripcion"></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label>Categoría:</label>
+        <select [(ngModel)]="ticketActual.categoria">
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Red">Red</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Prioridad:</label>
+        <select [(ngModel)]="ticketActual.prioridad">
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+        </select>
+    </div>
+    
+    <button (click)="guardar()">Guardar Ticket</button>
+
+    <hr>
+    
+    <h3>Tickets Recientes</h3>
+    
+    <!-- Mensaje si la base de datos está vacía -->
+    <p *ngIf="listaTickets.length === 0" style="text-align: center; color: #777;">
+        No hay incidentes registrados en la base de datos.
+    </p>
+
+    <!-- Lista de tarjetas de incidentes -->
+    <ul>
+        <li *ngFor="let t of listaTickets">
+            <span class="badge">{{t.prioridad}}</span>
+            <strong>{{t.titulo}}</strong> ({{t.categoria}})
+            <p>{{t.descripcion}}</p>
+        </li>
+    </ul>
+</div>
